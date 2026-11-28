@@ -668,6 +668,32 @@ lista por un único equipo), `HWDASH_SOURCE_TOKEN` (para el primer agente sin
 
 ## 8. Verificación
 
+### Primera versión pública 0.1.0 (2026-11-27)
+
+La release `v0.1.0` se publicó desde el commit `d0a79d8`, en un repositorio
+nuevo sin historial operativo privado:
+
+- [CI nativa aprobada](https://github.com/kev95p/hwdash/actions/runs/46100458175)
+  en Linux, Windows y macOS. Incluye tests, Clippy, frontend, helper C# y
+  parseo de instaladores en Windows PowerShell 5.1.
+- [Compilación de paquetes aprobada](https://github.com/kev95p/hwdash/actions/runs/46100458253)
+  en runners ARM64 nativos Linux/macOS: servidor Pi, agentes Linux x64/ARM64,
+  Windows x64, macOS ARM64 y GL.iNet/OpenWrt ARM64.
+- Siete archivos de paquetes revisados (seis tar.gz y el zip Windows), con
+  checksums verificados, avisos de licencia incluidos, BOM/CRLF conservados y
+  sin archivos de configuración privada. Gitleaks sin hallazgos en el historial
+  nuevo y en los scripts/configuraciones de los artefactos.
+- `python3 scripts/check-licenses.py`: 200 versiones resueltas cubiertas por
+  el inventario revisado; 112 textos de licencia/avisos incluidos. NuGet y el
+  runtime del helper se fijan para mantener esa correspondencia.
+- Las pruebas que crean nombres RAPL con `:` se ejecutan en Unix: Windows no
+  admite esos nombres de directorio. El resto de la suite nativa Windows pasó.
+
+La publicación no desplegó ni reinició equipos y no añade pruebas nuevas de
+sensores en hardware real. Los paquetes iniciales no están firmados y se
+instalan manualmente; no son actualizaciones autorizadas para `hwdash-update`.
+
+
 ### Preparación pública (2026-11-27)
 
 Verificación local en macOS; sin despliegues, reinicios ni pruebas nuevas en
@@ -692,9 +718,10 @@ hardware monitorizado:
   artefactos remotos. Esto no certifica ausencia de secretos ni elimina los
   datos personales conservados en commits anteriores.
 
-La nueva CI nativa y el workflow manual de paquetes aún deben ejecutarse en
-GitHub tras subir los cambios. La revisión de avisos transitivos para distribuir
-binarios y la decisión sobre el historial siguen en [publicación](publication.md).
+En aquella fase de preparación quedaban por ejecutar los workflows en GitHub y
+completar los avisos de redistribución. La sección de la primera versión pública
+registra la verificación posterior y [publicación](publication.md) describe cómo
+repetir el proceso para próximas versiones.
 
 
 ### Integración continua
