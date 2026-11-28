@@ -1,0 +1,128 @@
+#!/bin/sh
+# hwdash-update: instala un paquete de hwdash FIRMADO. Linux y macOS.
+#
+#   sudo /usr/local/lib/hwdash/hwdash-update <carpeta-del-paquete>
+#
+# Los instaladores lo dejan en /usr/local/lib/hwdash (root, 0755) junto con
+# una regla de sudoers que permite a un usuario ejecutarlo sin contraseña,
+# sólo con una carpeta fija como argumento. Como esa carpeta la escribe el
+# usuario, aquí no se confía en nada de ella:
+#
+#   1. Se copia a un directorio temporal de root; lo que se verifica es lo
+#      que se instala, y nadie puede cambiarlo en medio.
+#   2. La firma del manifiesto (ssh-keygen -Y, espacio de nombres
+#      «hwdash-release») debe ser de una clave de /etc/hwdash/release_signers.
+#      La clave privada sólo está en el equipo que compila.
+#   3. Cada fichero debe coincidir con su SHA256 del manifiesto. Los que no
+#      aparecen se borran, y se rechazan enlaces simbólicos y rutas raras.
+#   4. El paquete debe ser para esta plataforma.
+#   5. Se guarda el binario actual, se ejecuta el instalador del paquete y,
+#      si falla (incluida su verificación final), se restaura el anterior y se
+#      reinicia el servicio.
+set -eu
+umask 022
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+SIGNERS=/etc/hwdash/release_signers
+NAMESPACE=hwdash-release
+IDENTITY=hwdash-release
+
+say() { printf 'hwdash-update: %s\n' "$*"; }
+fail() { say "ERROR: $*" >&2; exit 1; }
+
+[ "$(id -u)" -eq 0 ] || fail "ejecuta como root (sudo)"
+[ $# -eq 1 ] || fail "uso: hwdash-update <carpeta-del-paquete>"
+SRC=$1
+[ -d "$SRC" ] || fail "no existe la carpeta $SRC"
+[ -f "$SIGNERS" ] || fail "falta $SIGNERS (instala una vez a mano con el instalador)"
+
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) PLATFORM=linux-x86_64 ;;
+  Linux-aarch64 | Linux-arm64) PLATFORM=linux-arm64 ;;
+  Darwin-arm64) PLATFORM=macos-arm64 ;;
+  Darwin-x86_64) PLATFORM=macos-x86_64 ;;
+  *) fail "plataforma no soportada: $(uname -s) $(uname -m)" ;;
+esac
+
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256() { sha256sum "$1" | cut -d' ' -f1; }
+else
+  sha256() { shasum -a 256 "$1" | cut -d' ' -f1; }
+fi
+
+WORK=$(mktemp -d /var/tmp/hwdash-update.XXXXXX)
+trap 'rm -rf "$WORK"' EXIT INT TERM
+chmod 700 "$WORK"
+
+# 1. Copia a un sitio que sólo controla root.
+cp -R "$SRC"/. "$WORK"/
+cd "$WORK"
+[ -z "$(find . -type l)" ] || fail "el paquete contiene enlaces simbólicos"
+[ -f manifest ] && [ -f manifest.sig ] || fail "falta manifest o manifest.sig (paquete sin firmar)"
+
+# 2. Firma.
+ssh-keygen -Y verify -f "$SIGNERS" -I "$IDENTITY" -n "$NAMESPACE" -s manifest.sig < manifest >/dev/null 2>&1 ||
+  fail "firma inválida: el paquete no está firmado por una clave de $SIGNERS"
+head -1 manifest | grep -qx 'hwdash-package 1' || fail "formato de manifiesto desconocido"
+
+field() { sed -n "s/^$1=//p" manifest | head -1; }
+PKG_PLATFORM=$(field platform)
+BUILD=$(field build)
+INSTALLER=$(field installer)
+TARGET=$(field target)
+SERVICE=$(field service)
+
+# 4. Plataforma.
+[ "$PKG_PLATFORM" = "$PLATFORM" ] || fail "el paquete es para $PKG_PLATFORM y este equipo es $PLATFORM"
+
+# 3. Contenido: cada fichero listado con su hash; el resto fuera.
+safe_path() {
+  case "$1" in
+    "" | /* | *..* | *[!A-Za-z0-9._/-]*) return 1 ;;
+  esac
+}
+LISTED=$WORK.list
+trap 'rm -rf "$WORK" "$LISTED"' EXIT INT TERM
+: > "$LISTED"
+grep '^sha256 ' manifest | while read -r _ hash path; do
+  safe_path "$path" || fail "ruta no válida en el manifiesto: $path"
+  [ -f "$path" ] || fail "falta $path"
+  [ "$(sha256 "$path")" = "$hash" ] || fail "SHA256 distinto en $path"
+  printf './%s\n' "$path" >> "$LISTED"
+done
+[ -s "$LISTED" ] || fail "el manifiesto no lista ficheros"
+find . -type f ! -name manifest ! -name manifest.sig | while read -r f; do
+  grep -Fxq "$f" "$LISTED" || rm -f "$f"
+done
+for v in INSTALLER TARGET SERVICE; do
+  eval "val=\$$v"
+  [ -n "$val" ] || fail "el manifiesto no define $v"
+done
+grep -Fxq "./$INSTALLER" "$LISTED" || fail "el instalador $INSTALLER no está en el manifiesto"
+
+restart_service() {
+  if [ "$(uname -s)" = Darwin ]; then
+    launchctl kickstart -k "system/$SERVICE" >/dev/null 2>&1 || true
+  else
+    systemctl restart "$SERVICE" >/dev/null 2>&1 || true
+  fi
+}
+
+# 5. Instalar con vuelta atrás.
+say "instalando build $BUILD ($PLATFORM) con $INSTALLER"
+BACKUP=
+if [ -f "$TARGET" ]; then
+  BACKUP=$TARGET.prev
+  cp -p "$TARGET" "$BACKUP"
+fi
+if HWDASH_UPDATING=1 sh "./$INSTALLER"; then
+  say "OK: build $BUILD instalado"
+else
+  if [ -n "$BACKUP" ]; then
+    say "la instalación falló: restaurando la versión anterior de $TARGET" >&2
+    cp -p "$BACKUP" "$TARGET"
+    restart_service
+  fi
+  fail "instalación fallida (build $BUILD)"
+fi

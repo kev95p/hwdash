@@ -1,0 +1,37 @@
+# Proxy de sólo lectura de la API de Docker para hwdash-agent.
+#
+# El agente nunca toca /var/run/docker.sock (equivale a ser root). Este proxy
+# (https://github.com/wollomatic/socket-proxy, imagen sin sistema operativo)
+# sólo deja pasar GET /containers/json: la lista con nombre, estado, salud,
+# red e IP. Bloquea inspect (variables de entorno con contraseñas), logs,
+# export y cualquier escritura. Escucha sólo en 127.0.0.1:2375 del host.
+#
+# Lo levanta install-agent.sh --docker; a mano:
+#   DOCKER_GID=$(getent group docker | cut -d: -f3) \
+#     docker compose -f docker-socket-proxy.compose.yaml up -d
+name: hwdash
+services:
+  socket-proxy:
+    image: wollomatic/socket-proxy:1.13.2
+    container_name: hwdash-socket-proxy
+    restart: unless-stopped
+    # En la red del host para escuchar sólo en 127.0.0.1 y ver como origen
+    # 127.0.0.1 (no la pasarela de un bridge).
+    network_mode: host
+    user: "65534:${DOCKER_GID:?define DOCKER_GID (gid del grupo docker)}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 32m
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command:
+      - -loglevel=info
+      - -listenip=127.0.0.1
+      - -allowfrom=127.0.0.1/32
+      - -proxyport=2375
+      # La regex se ancla sola (^…$): sólo la lista, con o sin versión de API.
+      - -allowGET=(/v1\.[0-9]+)?/containers/json
+      - -watchdoginterval=600
+      - -stoponwatchdog
+      - -shutdowngracetime=5

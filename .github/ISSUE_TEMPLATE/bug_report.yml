@@ -1,0 +1,22 @@
+name: Error
+description: Reportar un fallo reproducible sin datos privados
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno
+      description: Versión o commit, sistema operativo, arquitectura y hardware relevante.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Pasos y resultado
+      description: Explica cómo reproducirlo, qué esperabas y qué ocurrió.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia revisada
+      description: Elimina tokens, IP personales, nombres de cámaras y otros datos privados de logs y capturas.

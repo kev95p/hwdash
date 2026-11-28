@@ -1,0 +1,4 @@
+# Orca: se ejecuta al crear cada worktree nuevo de este repo.
+scripts:
+  setup: |
+    if command -v codegraph >/dev/null 2>&1; then codegraph init -y; fi

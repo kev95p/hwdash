@@ -1,0 +1,1 @@
+Origen: https://github.com/pbakaus/impeccable @ b49177d32788f2dc585c42831d845dacf1ebed2c (Wed Nov 18 13:58:19 2026 -0800)

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if command -v codegraph >/dev/null 2>&1; then if [ -d .codegraph ]; then codegraph sync -q; else codegraph init -y >/dev/null 2>&1; fi; fi; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

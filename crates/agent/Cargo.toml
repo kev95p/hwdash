@@ -1,0 +1,29 @@
+[package]
+name = "hwdash-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Agente de métricas para hwdash: expone una muestra normalizada por HTTP"
+
+[dependencies]
+hwdash-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# «component»: sensores de temperatura (en macOS, los HID de Apple Silicon).
+# «disk»: espacio del disco del sistema.
+sysinfo = { version = "0.40", default-features = false, features = ["system", "component", "disk", "network"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(any(windows, all(target_os = "linux", not(target_env = "musl"))))'.dependencies]
+nvml-wrapper = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"

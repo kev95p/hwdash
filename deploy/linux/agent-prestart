@@ -1,0 +1,10 @@
+#!/bin/sh
+# Lo ejecuta systemd como root antes de arrancar hwdash-agent (ExecStartPre=+).
+# Desde el CVE-2020-8694 el kernel deja el contador de energía RAPL legible
+# sólo por root. Se da lectura al grupo del agente, no a todos, para poder
+# calcular la potencia de CPU sin ejecutar el agente como root.
+for f in /sys/class/powercap/intel-rapl:*/energy_uj; do
+  [ -e "$f" ] || continue
+  chgrp hwdash-agent "$f" 2>/dev/null && chmod 0440 "$f" 2>/dev/null
+done
+exit 0

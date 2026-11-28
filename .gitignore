@@ -1,0 +1,25 @@
+target/
+dist/
+web/node_modules/
+web/dist/
+sensors/bin/
+sensors/obj/
+.codegraph/
+# Configuración privada y credenciales de instalaciones locales.
+.local/
+deploy/hosts.conf
+deploy/hosts.local.conf
+*.local.env
+*.token
+release_key
+release_key.pub
+.env
+.env.local
+# Impeccable: binario del motor y área de trabajo (capturas, mocks)
+.claude/skills/impeccable/bin/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/tmp/

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sincroniza CodeGraph tras merge o pull sin bloquear Git si falla el índice.
+command -v codegraph >/dev/null 2>&1 || exit 0
+root=$(git rev-parse --show-toplevel) || exit 0
+if [ -d "$root/.codegraph" ]; then
+  codegraph sync -q "$root" >/dev/null 2>&1
+else
+  codegraph init -y "$root" >/dev/null 2>&1
+fi
+exit 0

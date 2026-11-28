@@ -1,0 +1,21 @@
+[package]
+name = "hwdash-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Servicio del dashboard hwdash: sirve el frontend y las métricas normalizadas"
+
+[dependencies]
+hwdash-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+toml = "1"
+tower-http = { version = "0.6", features = ["fs", "set-header"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures-util = { version = "0.3", default-features = false }

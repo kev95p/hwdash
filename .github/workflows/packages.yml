@@ -1,0 +1,50 @@
+# Sólo compila y guarda artefactos; no publica releases ni despliega.
+name: Paquetes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    name: Paquetes (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platforms: pi,windows,linux-arm64,linux-x86_64,openwrt-arm64
+          - os: macos-latest
+            platforms: macos
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: docker/setup-qemu-action@v3
+        if: runner.os == 'Linux'
+        with:
+          platforms: arm64
+      - name: Compilar sin firma
+        run: ./scripts/build-release.sh --platforms '${{ matrix.platforms }}' --no-sign
+      - name: Empaquetar y calcular checksums
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          for package in dist/*/; do
+            name=$(basename "$package")
+            if [ "$name" = macos ]; then name="macos-$(uname -m)"; fi
+            COPYFILE_DISABLE=1 tar -czf "artifacts/hwdash-$name.tar.gz" -C "$package" .
+          done
+          if [ -f dist/hwdash-agent-windows.zip ]; then cp dist/hwdash-agent-windows.zip artifacts/; fi
+          cd artifacts
+          shopt -s nullglob
+          shasum -a 256 ./*.tar.gz ./*.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hwdash-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14

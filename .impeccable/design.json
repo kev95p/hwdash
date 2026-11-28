@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T02:10:20.000Z",
+  "title": "Design System: hwdash",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Fondo de retransmisión",
+        "canonical": "#0a0c11",
+        "tonalRamp": [
+          "oklch(15% 0.007 268.0)",
+          "oklch(25% 0.009 268.0)",
+          "oklch(35% 0.011 268.0)",
+          "oklch(48% 0.011 268.0)",
+          "oklch(60% 0.011 268.0)",
+          "oklch(72% 0.011 268.0)",
+          "oklch(84% 0.009 268.0)",
+          "oklch(95% 0.007 268.0)"
+        ]
+      },
+      "tower": {
+        "role": "neutral",
+        "displayName": "Gris de torre",
+        "canonical": "#11141b",
+        "tonalRamp": [
+          "oklch(15% 0.009 266.8)",
+          "oklch(25% 0.012 266.8)",
+          "oklch(35% 0.015 266.8)",
+          "oklch(48% 0.015 266.8)",
+          "oklch(60% 0.015 266.8)",
+          "oklch(72% 0.015 266.8)",
+          "oklch(84% 0.012 266.8)",
+          "oklch(95% 0.009 266.8)"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Gris de pulsación",
+        "canonical": "#1a1f29",
+        "tonalRamp": [
+          "oklch(15% 0.013 264.1)",
+          "oklch(25% 0.017 264.1)",
+          "oklch(35% 0.020 264.1)",
+          "oklch(48% 0.021 264.1)",
+          "oklch(60% 0.021 264.1)",
+          "oklch(72% 0.021 264.1)",
+          "oklch(84% 0.017 264.1)",
+          "oklch(95% 0.013 264.1)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#262c39",
+        "tonalRamp": [
+          "oklch(15% 0.016 265.5)",
+          "oklch(25% 0.020 265.5)",
+          "oklch(35% 0.025 265.5)",
+          "oklch(48% 0.025 265.5)",
+          "oklch(60% 0.025 265.5)",
+          "oklch(72% 0.025 265.5)",
+          "oklch(84% 0.021 265.5)",
+          "oklch(95% 0.016 265.5)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Filete suave",
+        "canonical": "#1b202a",
+        "tonalRamp": [
+          "oklch(15% 0.013 264.1)",
+          "oklch(25% 0.017 264.1)",
+          "oklch(35% 0.020 264.1)",
+          "oklch(48% 0.021 264.1)",
+          "oklch(60% 0.021 264.1)",
+          "oklch(72% 0.021 264.1)",
+          "oklch(84% 0.017 264.1)",
+          "oklch(95% 0.013 264.1)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#f1f3f6",
+        "tonalRamp": [
+          "oklch(15% 0.003 258.3)",
+          "oklch(25% 0.004 258.3)",
+          "oklch(35% 0.004 258.3)",
+          "oklch(48% 0.005 258.3)",
+          "oklch(60% 0.005 258.3)",
+          "oklch(72% 0.005 258.3)",
+          "oklch(84% 0.004 258.3)",
+          "oklch(95% 0.003 258.3)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Texto atenuado",
+        "canonical": "#9aa3b4",
+        "tonalRamp": [
+          "oklch(15% 0.017 263.3)",
+          "oklch(25% 0.022 263.3)",
+          "oklch(35% 0.026 263.3)",
+          "oklch(48% 0.027 263.3)",
+          "oklch(60% 0.027 263.3)",
+          "oklch(72% 0.027 263.3)",
+          "oklch(84% 0.022 263.3)",
+          "oklch(95% 0.017 263.3)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Texto tenue",
+        "canonical": "#626b7d",
+        "tonalRamp": [
+          "oklch(15% 0.019 264.3)",
+          "oklch(25% 0.024 264.3)",
+          "oklch(35% 0.030 264.3)",
+          "oklch(48% 0.030 264.3)",
+          "oklch(60% 0.030 264.3)",
+          "oklch(72% 0.030 264.3)",
+          "oklch(84% 0.025 264.3)",
+          "oklch(95% 0.019 264.3)"
+        ]
+      },
+      "sel": {
+        "role": "primary",
+        "displayName": "Blanco de cronometraje",
+        "canonical": "#f1f3f6",
+        "tonalRamp": [
+          "oklch(15% 0.003 258.3)",
+          "oklch(25% 0.004 258.3)",
+          "oklch(35% 0.004 258.3)",
+          "oklch(48% 0.005 258.3)",
+          "oklch(60% 0.005 258.3)",
+          "oklch(72% 0.005 258.3)",
+          "oklch(84% 0.004 258.3)",
+          "oklch(95% 0.003 258.3)"
+        ]
+      },
+      "on-sel": {
+        "role": "primary",
+        "displayName": "Tinta de retransmisión",
+        "canonical": "#0a0c11",
+        "tonalRamp": [
+          "oklch(15% 0.007 268.0)",
+          "oklch(25% 0.009 268.0)",
+          "oklch(35% 0.011 268.0)",
+          "oklch(48% 0.011 268.0)",
+          "oklch(60% 0.011 268.0)",
+          "oklch(72% 0.011 268.0)",
+          "oklch(84% 0.009 268.0)",
+          "oklch(95% 0.007 268.0)"
+        ]
+      },
+      "sel-muted": {
+        "role": "neutral",
+        "displayName": "Texto tenue sobre la selección",
+        "canonical": "#4a5162",
+        "tonalRamp": [
+          "oklch(15% 0.019 267.5)",
+          "oklch(25% 0.024 267.5)",
+          "oklch(35% 0.030 267.5)",
+          "oklch(48% 0.030 267.5)",
+          "oklch(60% 0.030 267.5)",
+          "oklch(72% 0.030 267.5)",
+          "oklch(84% 0.025 267.5)",
+          "oklch(95% 0.019 267.5)"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Verde de pista libre",
+        "canonical": "#3ad17c",
+        "tonalRamp": [
+          "oklch(15% 0.109 153.7)",
+          "oklch(25% 0.140 153.7)",
+          "oklch(35% 0.172 153.7)",
+          "oklch(48% 0.174 153.7)",
+          "oklch(60% 0.174 153.7)",
+          "oklch(72% 0.174 153.7)",
+          "oklch(84% 0.143 153.7)",
+          "oklch(95% 0.109 153.7)"
+        ]
+      },
+      "warn": {
+        "role": "secondary",
+        "displayName": "Ámbar de bandera",
+        "canonical": "#ffb21e",
+        "tonalRamp": [
+          "oklch(15% 0.103 76.3)",
+          "oklch(25% 0.133 76.3)",
+          "oklch(35% 0.163 76.3)",
+          "oklch(48% 0.166 76.3)",
+          "oklch(60% 0.166 76.3)",
+          "oklch(72% 0.166 76.3)",
+          "oklch(84% 0.136 76.3)",
+          "oklch(95% 0.103 76.3)"
+        ]
+      },
+      "crit": {
+        "role": "secondary",
+        "displayName": "Rojo de bandera",
+        "canonical": "#ff5148",
+        "tonalRamp": [
+          "oklch(15% 0.132 27.3)",
+          "oklch(25% 0.170 27.3)",
+          "oklch(35% 0.209 27.3)",
+          "oklch(48% 0.212 27.3)",
+          "oklch(60% 0.212 27.3)",
+          "oklch(72% 0.212 27.3)",
+          "oklch(84% 0.174 27.3)",
+          "oklch(95% 0.132 27.3)"
+        ]
+      },
+      "warn-on-sel": {
+        "role": "secondary",
+        "displayName": "Ámbar tostado",
+        "canonical": "#8a5300",
+        "tonalRamp": [
+          "oklch(15% 0.068 66.9)",
+          "oklch(25% 0.088 66.9)",
+          "oklch(35% 0.108 66.9)",
+          "oklch(48% 0.109 66.9)",
+          "oklch(60% 0.109 66.9)",
+          "oklch(72% 0.109 66.9)",
+          "oklch(84% 0.090 66.9)",
+          "oklch(95% 0.068 66.9)"
+        ]
+      },
+      "crit-on-sel": {
+        "role": "secondary",
+        "displayName": "Rojo ladrillo",
+        "canonical": "#b8231a",
+        "tonalRamp": [
+          "oklch(15% 0.116 29.1)",
+          "oklch(25% 0.149 29.1)",
+          "oklch(35% 0.183 29.1)",
+          "oklch(48% 0.186 29.1)",
+          "oklch(60% 0.186 29.1)",
+          "oklch(72% 0.186 29.1)",
+          "oklch(84% 0.153 29.1)",
+          "oklch(95% 0.116 29.1)"
+        ]
+      },
+      "neutral-sector": {
+        "role": "neutral",
+        "displayName": "Sector neutro",
+        "canonical": "#2c3342",
+        "tonalRamp": [
+          "oklch(15% 0.018 265.3)",
+          "oklch(25% 0.023 265.3)",
+          "oklch(35% 0.028 265.3)",
+          "oklch(48% 0.029 265.3)",
+          "oklch(60% 0.029 265.3)",
+          "oklch(72% 0.029 265.3)",
+          "oklch(84% 0.023 265.3)",
+          "oklch(95% 0.018 265.3)"
+        ]
+      },
+      "cpu": {
+        "role": "tertiary",
+        "displayName": "Azul serie CPU",
+        "canonical": "#5fa8ff",
+        "tonalRamp": [
+          "oklch(15% 0.092 254.0)",
+          "oklch(25% 0.118 254.0)",
+          "oklch(35% 0.145 254.0)",
+          "oklch(48% 0.147 254.0)",
+          "oklch(60% 0.147 254.0)",
+          "oklch(72% 0.147 254.0)",
+          "oklch(84% 0.121 254.0)",
+          "oklch(95% 0.092 254.0)"
+        ]
+      },
+      "gpu": {
+        "role": "tertiary",
+        "displayName": "Violeta serie GPU",
+        "canonical": "#c08bff",
+        "tonalRamp": [
+          "oklch(15% 0.105 303.6)",
+          "oklch(25% 0.136 303.6)",
+          "oklch(35% 0.167 303.6)",
+          "oklch(48% 0.169 303.6)",
+          "oklch(60% 0.169 303.6)",
+          "oklch(72% 0.169 303.6)",
+          "oklch(84% 0.139 303.6)",
+          "oklch(95% 0.105 303.6)"
+        ]
+      },
+      "host-1": {
+        "role": "tertiary",
+        "displayName": "Escudería turquesa",
+        "canonical": "#2dd4bf",
+        "tonalRamp": [
+          "oklch(15% 0.083 181.9)",
+          "oklch(25% 0.107 181.9)",
+          "oklch(35% 0.131 181.9)",
+          "oklch(48% 0.133 181.9)",
+          "oklch(60% 0.133 181.9)",
+          "oklch(72% 0.133 181.9)",
+          "oklch(84% 0.109 181.9)",
+          "oklch(95% 0.083 181.9)"
+        ]
+      },
+      "host-2": {
+        "role": "tertiary",
+        "displayName": "Escudería rosa",
+        "canonical": "#f472b6",
+        "tonalRamp": [
+          "oklch(15% 0.109 349.8)",
+          "oklch(25% 0.141 349.8)",
+          "oklch(35% 0.173 349.8)",
+          "oklch(48% 0.175 349.8)",
+          "oklch(60% 0.175 349.8)",
+          "oklch(72% 0.175 349.8)",
+          "oklch(84% 0.144 349.8)",
+          "oklch(95% 0.109 349.8)"
+        ]
+      },
+      "host-3": {
+        "role": "tertiary",
+        "displayName": "Escudería lima",
+        "canonical": "#a3e635",
+        "tonalRamp": [
+          "oklch(15% 0.129 128.8)",
+          "oklch(25% 0.167 128.8)",
+          "oklch(35% 0.205 128.8)",
+          "oklch(48% 0.207 128.8)",
+          "oklch(60% 0.207 128.8)",
+          "oklch(72% 0.207 128.8)",
+          "oklch(84% 0.171 128.8)",
+          "oklch(95% 0.129 128.8)"
+        ]
+      },
+      "host-4": {
+        "role": "tertiary",
+        "displayName": "Escudería índigo",
+        "canonical": "#818cf8",
+        "tonalRamp": [
+          "oklch(15% 0.100 276.9)",
+          "oklch(25% 0.127 276.9)",
+          "oklch(35% 0.158 276.9)",
+          "oklch(48% 0.158 276.9)",
+          "oklch(60% 0.158 276.9)",
+          "oklch(72% 0.158 276.9)",
+          "oklch(84% 0.131 276.9)",
+          "oklch(95% 0.100 276.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Las dos cifras principales del PC (uso de CPU y GPU)."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Cifras secundarias grandes: memoria, resumen del servidor, pares de temperatura y potencia."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nombre del equipo en la cabecera del panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres y valores en las filas de la torre y de avisos."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto base, celdas de tabla y frases cortas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nombres de campo y cabeceras en mayúsculas espaciadas, en muted."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "tower-reorder",
+        "value": "240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Desplazamiento FLIP único de una fila de la torre cuando cambia la clasificación; desactivado con prefers-reduced-motion."
+      },
+      {
+        "name": "meter-fill",
+        "value": "width 200ms ease-out",
+        "purpose": "Cambio de anchura del relleno de un medidor; sin transición con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "kiosk",
+        "value": "1024px × 600px (fijo, sin breakpoints)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Fila de clasificación",
+      "kind": "custom",
+      "refersTo": "standing-row",
+      "description": "Fila de equipo en la torre: posición, marca de escudería, nombre y valor clave; el orden es el estado.",
+      "html": "<ol class=\"ds-tower\"><li><button class=\"ds-standing ds-crit\"><span class=\"ds-pos\">1</span><span class=\"ds-team\" style=\"background:#f472b6\"></span><span class=\"ds-name\">PC-CALIENTE</span><span class=\"ds-value\">92 °C</span></button></li><li><button class=\"ds-standing ds-selected\"><span class=\"ds-pos\">2</span><span class=\"ds-team\" style=\"background:#2dd4bf\"></span><span class=\"ds-name\">PC-SIMULADO</span><span class=\"ds-value\">53%</span></button></li><li><button class=\"ds-standing ds-out\"><span class=\"ds-pos\">3</span><span class=\"ds-team\" style=\"background:#a3e635\"></span><span class=\"ds-name\">MAC-MINI</span><span class=\"ds-value\">FUERA</span></button></li></ol>",
+      "css": ".ds-tower{list-style:none;margin:0;padding:0;width:300px;background:var(--tower, #11141b)} .ds-standing{width:100%;height:60px;display:grid;grid-template-columns:26px 5px minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:0 18px 0 14px;border:0;border-bottom:1px solid var(--rule-soft, #1b202a);background:none;color:var(--text, #f1f3f6);font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left} .ds-standing:active{background:var(--raise, #1a1f29)} .ds-standing:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px} .ds-pos{font-size:22px;font-weight:600;color:var(--muted, #9aa3b4);text-align:right} .ds-team{display:block;width:5px;height:26px;border-radius:1px} .ds-name{font-size:23px;font-weight:700;text-transform:uppercase;letter-spacing:0.01em;overflow:hidden;text-overflow:ellipsis} .ds-value{font-size:22px;font-weight:700;text-align:right} .ds-crit .ds-value{color:var(--crit, #ff5148)} .ds-out .ds-name,.ds-out .ds-value{color:var(--muted, #9aa3b4)} .ds-selected{background:var(--sel, #f1f3f6);color:var(--on-sel, #0a0c11);border-bottom-color:var(--sel, #f1f3f6)} .ds-selected .ds-pos{color:var(--sel-muted, #4a5162)}"
+    },
+    {
+      "name": "Fila de aviso",
+      "kind": "custom",
+      "refersTo": "notice-row",
+      "description": "Aviso bajo la torre: marca con forma, escudería, etiqueta y valor escrito, en el color del estado.",
+      "html": "<ul class=\"ds-notices\"><li><button class=\"ds-notice ds-crit\"><span class=\"ds-mark ds-mark-crit\"></span><span class=\"ds-team\" style=\"background:#f472b6\"></span><span class=\"ds-label\">IMPORTADOR</span><span class=\"ds-val\">error 1</span></button></li><li><button class=\"ds-notice ds-warn\"><span class=\"ds-mark ds-mark-warn\"></span><span class=\"ds-team\" style=\"background:#2dd4bf\"></span><span class=\"ds-label\">GPU</span><span class=\"ds-val\">86 °C</span></button></li></ul>",
+      "css": ".ds-notices{list-style:none;margin:0;padding:0;width:300px;background:var(--tower, #11141b)} .ds-notice{width:100%;height:50px;display:grid;grid-template-columns:12px 5px minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:0 18px;border:0;background:none;font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:22px;font-weight:700;white-space:nowrap;text-align:left} .ds-notice:active{background:var(--raise, #1a1f29)} .ds-notice:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px} .ds-team{display:block;width:5px;height:20px;border-radius:1px} .ds-label{font-size:23px;text-transform:uppercase;letter-spacing:0.01em;overflow:hidden;text-overflow:ellipsis} .ds-warn{color:var(--warn, #ffb21e)} .ds-crit{color:var(--crit, #ff5148)} .ds-mark{display:inline-block;width:12px;height:12px;box-sizing:border-box} .ds-mark-crit{background:var(--crit, #ff5148)} .ds-mark-warn{border:2px solid var(--warn, #ffb21e)}"
+    },
+    {
+      "name": "Barra de sectores",
+      "kind": "custom",
+      "refersTo": "sector-bar",
+      "description": "Estado de cada área del equipo en segmentos neutro/ámbar/rojo, siempre con el valor escrito.",
+      "html": "<ol class=\"ds-sectors\"><li class=\"ds-sector\"><span class=\"ds-bar\"></span><span class=\"ds-slabel\">CPU <b>62 °C</b></span></li><li class=\"ds-sector ds-warn\"><span class=\"ds-bar\"></span><span class=\"ds-slabel\">GPU <b>86 °C</b></span></li><li class=\"ds-sector\"><span class=\"ds-bar\"></span><span class=\"ds-slabel\">Memoria <b>50 %</b></span></li><li class=\"ds-sector ds-crit\"><span class=\"ds-bar\"></span><span class=\"ds-slabel\">Disco <b>96 %</b></span></li></ol>",
+      "css": ".ds-sectors{list-style:none;margin:0;padding:12px 0 10px;display:flex;gap:6px;width:680px;background:var(--bg, #0a0c11)} .ds-sector{flex:1;min-width:0} .ds-bar{display:block;height:8px;border-radius:1px;background:var(--neutral-sector, #2c3342)} .ds-warn .ds-bar{background:var(--warn, #ffb21e)} .ds-crit .ds-bar{background:var(--crit, #ff5148)} .ds-slabel{display:block;margin-top:6px;font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted, #9aa3b4);white-space:nowrap} .ds-slabel b{font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:18px;letter-spacing:0.01em;text-transform:none;color:var(--text, #f1f3f6)} .ds-warn b{color:var(--warn, #ffb21e)} .ds-crit b{color:var(--crit, #ff5148)}"
+    },
+    {
+      "name": "Lectura principal",
+      "kind": "card",
+      "refersTo": "readout-figure",
+      "description": "Cifra Display de CPU o GPU con clave de serie y pares de temperatura y potencia; sin tarjeta, separada por filetes.",
+      "html": "<div class=\"ds-readout\"><div class=\"ds-rhead\"><span class=\"ds-key\"></span>CPU <span class=\"ds-model\">AMD Ryzen 5 9600X</span></div><div class=\"ds-big\">53<span class=\"ds-unit\">%</span></div><dl class=\"ds-pair\"><div><dt>Temperatura</dt><dd>62<span class=\"ds-u\">°C</span></dd></div><div class=\"ds-warn\"><dt>Potencia</dt><dd>254<span class=\"ds-u\">W</span></dd></div></dl></div>",
+      "css": ".ds-readout{width:340px;padding:12px 0;background:var(--bg, #0a0c11);color:var(--text, #f1f3f6);border-top:1px solid var(--rule, #262c39);border-bottom:1px solid var(--rule, #262c39);font-variant-numeric:tabular-nums} .ds-rhead{display:flex;align-items:center;gap:10px;font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:16px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted, #9aa3b4)} .ds-model{font-weight:500;letter-spacing:0;text-transform:none} .ds-key{width:16px;height:4px;border-radius:2px;background:var(--cpu, #5fa8ff)} .ds-big{font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:148px;font-weight:800;line-height:0.86;letter-spacing:-0.02em;margin:14px 0 18px} .ds-unit{font-size:52px;font-weight:600;margin-left:6px;letter-spacing:0;color:var(--muted, #9aa3b4)} .ds-pair{display:flex;gap:30px;margin:0} .ds-pair dt{font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted, #9aa3b4)} .ds-pair dd{margin:0;font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:44px;font-weight:700;line-height:1.05} .ds-u{font-size:22px;font-weight:600;margin-left:2px;color:var(--muted, #9aa3b4)} .ds-warn dd{color:var(--warn, #ffb21e)}"
+    },
+    {
+      "name": "Botón Apagar",
+      "kind": "button",
+      "refersTo": "button-power",
+      "description": "Control táctil de la cabecera de la torre: icono SVG de trazo y texto, filete y esquinas de 8 px.",
+      "html": "<button class=\"ds-power\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5v8\"/><path d=\"M6.6 7a7.5 7.5 0 1 0 10.8 0\"/></svg><span>Apagar</span></button>",
+      "css": ".ds-power{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:1px solid var(--rule, #262c39);border-radius:8px;background:var(--tower, #11141b);color:var(--muted, #9aa3b4);font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:17px;font-weight:600} .ds-power svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round} .ds-power:active{background:var(--raise, #1a1f29);color:var(--text, #f1f3f6)} .ds-power:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px}"
+    },
+    {
+      "name": "Botón Cerrar",
+      "kind": "button",
+      "refersTo": "button-close",
+      "description": "Salida del detalle de contenedor o cámara: el único botón con fondo, 48 × 128 px.",
+      "html": "<button class=\"ds-close\">Cerrar</button>",
+      "css": ".ds-close{height:48px;min-width:128px;padding:0 18px;border:1px solid var(--rule, #262c39);border-radius:8px;background:var(--raise, #1a1f29);color:var(--text, #f1f3f6);font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700;text-align:center} .ds-close:active{background:var(--rule, #262c39)} .ds-close:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px}"
+    },
+    {
+      "name": "Selector segmentado",
+      "kind": "chip",
+      "refersTo": "segmented-option",
+      "description": "Ventana del gráfico 1/5/15 min; la opción activa va invertida en blanco.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-on\">1 min</button><button>5 min</button><button>15 min</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--rule, #262c39);border-radius:8px;overflow:hidden;background:var(--bg, #0a0c11)} .ds-seg button{min-width:64px;height:40px;padding:0 10px;border:0;background:none;font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:15px;font-weight:700;color:var(--muted, #9aa3b4)} .ds-seg button+button{border-left:1px solid var(--rule, #262c39)} .ds-seg button:active{background:var(--raise, #1a1f29)} .ds-seg button.ds-on{background:var(--sel, #f1f3f6);color:var(--on-sel, #0a0c11)} .ds-seg button:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px}"
+    },
+    {
+      "name": "Pestañas",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Contenedores / Frigate en la vista de servidor: subrayado de 3 px en la activa, sin fondo.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-on\">Contenedores<span class=\"ds-count\">13</span></button><button>Frigate<span class=\"ds-count\">3 cámaras</span></button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule, #262c39);background:var(--bg, #0a0c11);width:680px} .ds-tabs button{height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700;color:var(--muted, #9aa3b4)} .ds-tabs button:active{background:var(--raise, #1a1f29)} .ds-tabs button.ds-on{color:var(--text, #f1f3f6);border-bottom-color:var(--sel, #f1f3f6)} .ds-tabs button:focus-visible{outline:2px solid var(--sel, #f1f3f6);outline-offset:-2px} .ds-count{margin-left:6px;font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:17px;font-weight:600;color:var(--muted, #9aa3b4)}"
+    },
+    {
+      "name": "Cabecera del equipo",
+      "kind": "custom",
+      "refersTo": "tag",
+      "description": "Marca de escudería, nombre en Headline, sistema, etiqueta y estado en vivo alineado a la derecha.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-team\"></span><h1 class=\"ds-pname\">PC-SIMULADO</h1><span class=\"ds-os\">Windows 11</span><span class=\"ds-tag\">Simulado</span><span class=\"ds-live\"><span class=\"ds-dot\"></span>EN VIVO</span></header>",
+      "css": ".ds-head{width:680px;height:64px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule, #262c39);background:var(--bg, #0a0c11);color:var(--text, #f1f3f6);white-space:nowrap} .ds-team{width:6px;height:32px;border-radius:1px;background:var(--host-1, #2dd4bf)} .ds-pname{margin:0;font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0.01em} .ds-os{font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:17px;color:var(--muted, #9aa3b4)} .ds-tag{padding:2px 8px;border:1px solid var(--rule, #262c39);border-radius:4px;color:var(--muted, #9aa3b4);font-family:'Barlow', 'DejaVu Sans', sans-serif;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase} .ds-live{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed', 'DejaVu Sans', sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em} .ds-dot{width:10px;height:10px;border-radius:50%;background:var(--ok, #3ad17c)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La torre de cronometraje",
+    "overview": "hwdash se lee como los gráficos de una retransmisión de carreras: un fondo casi negro tintado de azul, una torre a la izquierda con la clasificación de los equipos y, a la derecha, el equipo seleccionado con cifras enormes en una tipografía condensada. El gesto que define el mundo es que **el orden es el estado**: lo que pide atención sube a P1, lo que está bien baja, y lo desconectado cae al fondo como «FUERA». La pantalla no se organiza en una rejilla de tarjetas iguales; se organiza como una clasificación.\n\nEs un instrumento sereno, pensado para mirarse de reojo a ~1 m, de día o de noche. La densidad es la de una torre: filas de altura fija, filetes de 1 px, pocas cifras y muy grandes. El color está reservado al estado (ámbar, rojo) y a la identidad (la marca de color de cada equipo, las series de CPU y GPU); todo lo demás es neutro. No hay tarjetas flotantes, sombras ni brillos, y el único movimiento es la reordenación de la torre.\n\nEl mundo vive en una pantalla fija de 1024 × 600 sin scroll, táctil de un dedo y en Chromium sobre una Orange Pi. Las fuentes (Barlow y Barlow Condensed) se sirven desde la propia Pi; DejaVu Sans, más ancha, es sólo el último recurso y todo debe seguir cabiendo si llega a usarse.",
+    "keyCharacteristics": [
+      "Torre de 300 px a la izquierda, ordenada por gravedad; panel del equipo de 724 px a la derecha.",
+      "Fila seleccionada invertida en blanco, como el piloto destacado en una retransmisión.",
+      "Cifras en Barlow Condensed de hasta 148 px; etiquetas en Barlow, mayúsculas y espaciadas.",
+      "Estado en ámbar y rojo, siempre acompañado de texto y de una marca con forma propia.",
+      "Plano: dos superficies neutras y filetes de 1 px, sin sombras.",
+      "Un solo movimiento: la fila que cambia de puesto se desliza una vez (240 ms)."
+    ],
+    "rules": [
+      {
+        "name": "La regla del color con palabra",
+        "body": "El estado nunca depende sólo del color: cada aviso lleva su valor escrito («92 °C», «no sano», «error 1») y una marca con forma propia (crítico, cuadrado relleno; atención, cuadrado hueco; bien, punto; parado, anillo).",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del blanco único",
+        "body": "La inversión en blanco significa «seleccionado» y nada más. En cada grupo de controles hay como mucho una cosa invertida.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de lo viejo en gris",
+        "body": "Un equipo desconectado conserva su última lectura, pero sus cifras pasan a `muted` por color, no por opacidad, para que se lean viejas y sigan cumpliendo AA. La desconexión es neutra (punto gris, «DESCONECTADO»), nunca roja: no es un aviso.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de las dos voces",
+        "body": "Lo que es un número o un nombre de equipo va en Barlow Condensed; lo que explica un número va en Barlow. No hay una tercera familia.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la cifra tabular",
+        "body": "Toda cifra que se actualiza usa números tabulares; ninguna cifra cambia de ancho al pasar de 9 a 10.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la pantalla fija",
+        "body": "Si no cabe en 1024 × 600 con DejaVu Sans, no cabe. Se recorta con puntos suspensivos (primero el texto secundario, luego el nombre) o se resume en «y N más», nunca se desplaza.",
+        "section": "layout"
+      },
+      {
+        "name": "La regla sin sombras",
+        "body": "Ningún elemento flota: lo que separa es un filete de 1 px o un cambio de superficie, nunca una sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** ordenar equipos y avisos por gravedad (crítico, atención, bien; «FUERA» al fondo): el orden es el estado.",
+      "**Do** acompañar cada color de estado con su valor escrito y una marca con forma (cuadrado relleno, cuadrado hueco, punto, anillo).",
+      "**Do** usar Barlow Condensed para cifras y nombres de equipo, Barlow para etiquetas, y cifras tabulares en todo lo que se actualiza.",
+      "**Do** separar zonas con filetes de 1 px (`rule`) y filas con `rule-soft`.",
+      "**Do** atenuar los datos viejos por color (`muted`), no por opacidad.",
+      "**Do** mostrar «—» cuando falta un dato y probar cada cambio a 1024 × 600 con valores extremos y DejaVu Sans.",
+      "**Do** mantener los objetivos táctiles en 64 × 40 px como mínimo y dar respuesta al tocar con `raise`."
+    ],
+    "donts": [
+      "**Don't** usar tarjetas flotantes, sombras, desenfoques ni brillos.",
+      "**Don't** organizar la pantalla como una rejilla de tarjetas iguales.",
+      "**Don't** comunicar un estado sólo con color, ni pintar de verde las cifras que están bien.",
+      "**Don't** pintar en rojo un equipo desconectado: es neutro.",
+      "**Don't** usar la inversión en blanco para otra cosa que la selección.",
+      "**Don't** añadir animaciones continuas, parpadeos o pulsos; el único movimiento es la reordenación de la torre.",
+      "**Don't** usar glifos de fuente como iconos ni añadir scroll."
+    ]
+  }
+}

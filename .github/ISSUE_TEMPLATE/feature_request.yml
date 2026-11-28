@@ -1,0 +1,10 @@
+name: Propuesta
+description: Proponer una mejora o soporte de hardware
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad y propuesta
+      description: Describe el problema, el comportamiento deseado y las plataformas afectadas.
+    validations:
+      required: true

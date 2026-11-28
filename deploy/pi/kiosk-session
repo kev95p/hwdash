@@ -1,0 +1,38 @@
+#!/bin/sh
+# Se ejecuta dentro de Cage. Espera al servicio local y lanza Chromium a
+# pantalla completa. Si Chromium muere, Cage termina y systemd lo reinicia.
+set -u
+URL="${HWDASH_URL:-http://127.0.0.1:8080/}"
+
+if [ -n "${HWDASH_OUTPUT:-}" ] && [ -n "${HWDASH_MODE:-}" ] && command -v wlr-randr >/dev/null; then
+  wlr-randr --output "$HWDASH_OUTPUT" --mode "$HWDASH_MODE" \
+    || wlr-randr --output "$HWDASH_OUTPUT" --custom-mode "$HWDASH_MODE" \
+    || echo "kiosk: no se pudo aplicar el modo $HWDASH_MODE en $HWDASH_OUTPUT" >&2
+fi
+
+# Esperar hasta 60 s a que hwdash-server responda (evita la página de error).
+i=0
+until curl -fsS -o /dev/null --max-time 1 "${URL%/}/api/health"; do
+  i=$((i + 1))
+  [ "$i" -ge 60 ] && break
+  sleep 1
+done
+
+# Apagar/encender la pantalla desde el dashboard (botón) y al tocarla.
+/usr/local/lib/hwdash/screen-daemon &
+
+BROWSER=$(command -v chromium || command -v chromium-browser)
+# --incognito: sin perfil persistente, así no aparece «Chromium no se cerró
+# correctamente» tras un corte de luz.
+# shellcheck disable=SC2086
+exec "$BROWSER" \
+  --kiosk --incognito \
+  --ozone-platform=wayland \
+  --no-first-run --noerrdialogs --disable-infobars \
+  --disable-features=Translate,TranslateUI,MediaRouter,OptimizationHints \
+  --disable-pinch --overscroll-history-navigation=0 \
+  --check-for-update-interval=31536000 \
+  --password-store=basic \
+  --force-device-scale-factor=1 \
+  ${HWDASH_CHROMIUM_FLAGS:-} \
+  "$URL"

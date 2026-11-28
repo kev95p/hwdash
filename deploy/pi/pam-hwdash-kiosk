@@ -1,0 +1,5 @@
+# /etc/pam.d/hwdash-kiosk — sesión logind para el kiosco (ver cage wiki).
+auth           required        pam_unix.so nullok
+account        required        pam_unix.so
+session        required        pam_unix.so
+session        required        pam_systemd.so

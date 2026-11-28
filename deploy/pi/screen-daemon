@@ -1,0 +1,95 @@
+#!/bin/sh
+# Apaga y enciende la pantalla del kiosco. Lo lanza kiosk-session dentro de
+# Cage, así que tiene WAYLAND_DISPLAY y corre como hwdash-kiosk.
+#
+# - Apagar: el botón del dashboard hace POST /api/screen/off; este script lo
+#   recibe por /api/screen/events (SSE) y desactiva la salida HDMI con
+#   wlr-randr (el conector queda en DPMS off). Cage 0.2 no implementa
+#   wlr-output-power-management, por eso no se usa wlopm.
+# - Encender: con la salida apagada, Cage no puede entregar el toque a
+#   Chromium, así que aquí se lee directamente el dispositivo táctil
+#   (hwdash-kiosk está en el grupo input). Al primer evento se reactiva la
+#   salida y se avisa al servidor (POST /api/screen/on).
+# - Si el script termina por cualquier motivo, deja la pantalla encendida.
+set -u
+URL=${HWDASH_URL:-http://127.0.0.1:8080/}
+API=${URL%/}/api/screen
+
+# Salida: la de kiosk.env o la primera que liste wlr-randr.
+OUTPUT=${HWDASH_OUTPUT:-}
+[ -n "$OUTPUT" ] || OUTPUT=$(wlr-randr 2>/dev/null | awk 'NR==1 {print $1}')
+
+# Dispositivo para despertar: el de kiosk.env, o el primero que se anuncie
+# como pantalla táctil, o cualquier ratón/teclado.
+touch_device() {
+  if [ -n "${HWDASH_TOUCH_DEVICE:-}" ]; then
+    echo "$HWDASH_TOUCH_DEVICE"
+    return
+  fi
+  for d in /sys/class/input/event*; do
+    case "$(cat "$d/device/name" 2>/dev/null)" in
+      *[Tt]ouch*) echo "/dev/input/$(basename "$d")"; return ;;
+    esac
+  done
+  for d in /sys/class/input/event*; do
+    [ -e "$d/device/capabilities/abs" ] && [ "$(cat "$d/device/capabilities/abs")" != 0 ] &&
+      { echo "/dev/input/$(basename "$d")"; return; }
+  done
+}
+
+# Al journal (journalctl -t hwdash-screen): la salida de los hijos de Cage no
+# siempre llega al de hwdash-kiosk.
+log() {
+  echo "screen-daemon: $*" >&2
+  logger -t hwdash-screen "$*" 2>/dev/null || true
+}
+
+screen_on() {
+  [ -n "$OUTPUT" ] && wlr-randr --output "$OUTPUT" --on >/dev/null 2>&1
+}
+trap 'screen_on; exit 0' EXIT INT TERM
+
+off_until_touch() {
+  # Por si al arrancar Cage aún no había anunciado la salida.
+  [ -n "$OUTPUT" ] || OUTPUT=$(wlr-randr 2>/dev/null | awk 'NR==1 {print $1}')
+  dev=$(touch_device)
+  if [ -z "$OUTPUT" ] || [ -z "$dev" ] || [ ! -r "$dev" ]; then
+    log "no se apaga (salida «$OUTPUT», táctil «$dev» no legible)"
+    curl -fsS -o /dev/null -X POST "$API/on" || true
+    return
+  fi
+  log "apagando $OUTPUT; se enciende al tocar ($dev) o con POST /api/screen/on"
+  wlr-randr --output "$OUTPUT" --off || { curl -fsS -o /dev/null -X POST "$API/on" || true; return; }
+  # Un fd nuevo sólo recibe eventos posteriores a abrirlo: el toque que pulsó
+  # el botón no cuenta. El segundo de espera evita despertar por un rebote.
+  sleep 1
+  # Se enciende con lo primero que ocurra: un toque o POST /api/screen/on
+  # (p. ej. remoto). Si el servidor cae, curl termina y también se enciende.
+  # evdev sólo admite lecturas de eventos completos (24 bytes en arm64):
+  # «head -c 1» falla al instante con EINVAL. dd hace una lectura bloqueante.
+  dd if="$dev" of=/dev/null bs=4096 count=1 status=none 2>/dev/null &
+  touch_pid=$!
+  curl -fsSN "$API/events" 2>/dev/null | grep -qx "data: on" &
+  remote_pid=$!
+  while kill -0 "$touch_pid" 2>/dev/null && kill -0 "$remote_pid" 2>/dev/null; do
+    sleep 0.3
+  done
+  kill "$touch_pid" 2>/dev/null
+  pkill -P "$remote_pid" 2>/dev/null
+  kill "$remote_pid" 2>/dev/null
+  screen_on
+  log "encendida"
+  curl -fsS -o /dev/null -X POST "$API/on" || true
+}
+
+while :; do
+  # Una línea «data: on|off» por cambio; al cortarse (servidor reiniciado),
+  # se reconecta.
+  curl -fsSN "$API/events" 2>/dev/null | while read -r line; do
+    case "$line" in
+      "data: off") off_until_touch ;;
+      "data: on") screen_on ;;
+    esac
+  done
+  sleep 2
+done

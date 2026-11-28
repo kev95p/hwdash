@@ -1,0 +1,36 @@
+# /etc/hwdash/server.toml — configuración de hwdash-server.
+# Tras editarlo: sudo systemctl restart hwdash-server
+
+# Sólo localhost: el kiosco corre en la misma Pi. Cambia a 0.0.0.0:8080
+# únicamente si quieres ver el dashboard desde otro equipo de la LAN.
+listen = "127.0.0.1:8080"
+static_dir = "/usr/local/share/hwdash/web"
+
+interval_ms = 1000      # una muestra por segundo
+timeout_ms = 800        # cada petición se aborta pasado este tiempo
+stale_after_ms = 3000   # sin datos válidos durante 3 s => «Equipo desconectado»
+history_seconds = 900   # historial en memoria: la pantalla elige 1, 5 o 15 min
+
+# Con varios equipos, pasar al siguiente cada N segundos (0 = sólo al tocar
+# la pantalla, que siempre cambia de equipo).
+rotate_seconds = 0
+
+# --- Equipos de origen ----------------------------------------------------
+# Un bloque [[sources]] por equipo, en el orden en que se muestran. Pon su IP
+# fija o reservada en el router (o su nombre .local si tu red resuelve mDNS).
+# El token de cada uno va en /etc/hwdash/server.env (sólo lo lee root), en la
+# variable que indica token_env.
+[[sources]]
+kind = "agent"
+url = "http://192.168.1.50:9123"
+token_env = "HWDASH_SOURCE_TOKEN"
+
+# [[sources]]
+# kind = "agent"
+# url = "http://192.168.1.51:9123"
+# token_env = "HWDASH_TOKEN_MINIPC"
+
+# --- Modo simulado (sin otro equipo) ---------------------------------------
+# [[sources]]
+# kind = "mock"
+# scenario = "cycle"   # full | partial | unified | flaky | cycle

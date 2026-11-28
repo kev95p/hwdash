@@ -1,0 +1,37 @@
+[Unit]
+Description=hwdash: servicio del dashboard (frontend + métricas)
+Documentation=file:///usr/local/share/hwdash/README.md
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/hwdash/server.env
+ExecStart=/usr/local/bin/hwdash-server --config /etc/hwdash/server.toml
+Restart=always
+RestartSec=2
+
+# Usuario efímero sin privilegios y sandbox estricto: el servicio sólo
+# necesita leer su configuración y abrir sockets.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target
