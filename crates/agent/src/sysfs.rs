@@ -348,6 +348,7 @@ impl SysfsSensors {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     use std::time::Duration;
 
     /// Árbol sysfs falso con la forma del Beelink (Ryzen 5 5560U + Vega).
@@ -374,6 +375,8 @@ mod tests {
         }
     }
 
+    // Los nombres RAPL contienen «:», que Windows no admite en directorios.
+    #[cfg(unix)]
     fn beelink(tag: &str) -> Fake {
         let f = Fake::new(tag);
         f.put("sys/class/hwmon/hwmon0/name", "nvme\n");
@@ -448,6 +451,7 @@ mod tests {
         assert_eq!(SysfsSensors::discover(&f.0).read().cpu_temp_c, Some(60.402));
     }
 
+    #[cfg(unix)]
     #[test]
     fn reads_ryzen_apu_like_the_beelink() {
         let f = beelink("apu");
@@ -468,6 +472,7 @@ mod tests {
         assert_eq!(g.metrics.vram.unwrap().total_bytes, Some(134217728));
     }
 
+    #[cfg(unix)]
     #[test]
     fn rapl_power_from_energy_delta_and_wraparound() {
         let f = beelink("rapl");
@@ -485,6 +490,7 @@ mod tests {
         assert!((w - 5.0).abs() < 1e-6, "{w}");
     }
 
+    #[cfg(unix)]
     #[test]
     fn dedicated_gpu_first_and_intel_coretemp() {
         let f = beelink("dgpu");

@@ -15,11 +15,11 @@ assert '\nplatform=openwrt-arm64\n' in text
 for line in text.splitlines():
     if line.startswith('sha256 '):
         _,expected,name=line.split()
-        assert name in ('hwdash-agent','hwdash-agent.init','install-agent.sh','LICENSE','THIRD_PARTY_NOTICES.md'),name
+        assert name in ('hwdash-agent','hwdash-agent.init','install-agent.sh','LICENSE','THIRD_PARTY_NOTICES.md','THIRD_PARTY_LICENSES.txt'),name
         f=p/name
         assert not f.is_symlink() and hashlib.sha256(f.read_bytes()).hexdigest()==expected,name
         listed.add(name)
-assert listed=={'hwdash-agent','hwdash-agent.init','install-agent.sh','LICENSE','THIRD_PARTY_NOTICES.md'}
+assert listed=={'hwdash-agent','hwdash-agent.init','install-agent.sh','LICENSE','THIRD_PARTY_NOTICES.md','THIRD_PARTY_LICENSES.txt'}
 assert {f.name for f in p.iterdir()}==listed|{'manifest','manifest.sig'}
 PY
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10)

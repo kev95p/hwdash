@@ -14,8 +14,8 @@ Desde la raíz, con Docker y Node.js 24 LTS para paquetes no nativos:
 Sin `--platforms`, compila todas las plataformas disponibles en el host; macOS
 sólo se incluye en un Mac. Conserva los paquetes de otras plataformas en `dist/`.
 Docker ejecuta contenedores ARM64; un host x64 necesita soporte de emulación
-binfmt/QEMU. Los binarios glibc se construyen con `rust:1-bullseye` (glibc 2.31).
-El helper usa .NET 10 y el paquete macOS tiene la arquitectura del Mac que compila.
+binfmt/QEMU. El workflow de GitHub usa un runner ARM64 nativo. Los binarios glibc se construyen con `rust:1-bullseye` (glibc 2.31).
+El helper fija .NET 10.0.15, restaura NuGet en modo bloqueado y el paquete macOS tiene la arquitectura del Mac que compila.
 
 Compilar nunca despliega. Los paquetes sin firma permiten instalación manual;
 `hwdash-update` los rechaza. No confundas un checksum con autenticidad del publicador.

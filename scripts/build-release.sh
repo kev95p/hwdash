@@ -93,7 +93,7 @@ for pkg in "${PACKAGES[@]}"; do
         windows)
           docker run --rm --platform linux/arm64 \
             -v "$PWD/sensors":/src -w /src -v hwdash-nuget:/root/.nuget/packages \
-            mcr.microsoft.com/dotnet/sdk:10.0 dotnet publish -c Release -o /src/bin/publish
+            mcr.microsoft.com/dotnet/sdk:10.0 dotnet publish -p:RestoreLockedMode=true -c Release -o /src/bin/publish
           cp "target/docker/$TARGET/release/hwdash-agent.exe" dist/windows/
           cp sensors/bin/publish/hwdash-sensors.exe dist/windows/
           cp deploy/windows/* dist/windows/ ;;
@@ -114,7 +114,7 @@ for pkg in "${PACKAGES[@]}"; do
     cp deploy/common/hwdash-update "$UPDATE_DIR/hwdash-update"
     cp "$SIGNERS" "$UPDATE_DIR/release_signers"
   fi
-  cp LICENSE THIRD_PARTY_NOTICES.md "dist/$pkg/"
+  cp LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.txt "dist/$pkg/"
   if [ "$SIGN" = 1 ] && [ "$pkg" != windows ]; then
     case "$pkg" in
       pi) PLATFORM=linux-arm64; INSTALLER=deploy/install.sh; BIN=hwdash-server; SERVICE=hwdash-server ;;

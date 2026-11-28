@@ -29,7 +29,8 @@ También puedes usar `--mock server`, `--mock router` o `--mock alerts`.
 
 ## Instálalo en tu red
 
-1. [Compila los paquetes](docs/releases.md) para las plataformas que necesitas.
+1. Descarga el paquete de tu plataforma en [Releases](https://github.com/kev95p/hwdash/releases)
+   o [compílalo desde el código](docs/releases.md).
 2. [Instala un agente](docs/installation/README.md) en cada equipo.
 3. Configura el servidor con [deploy/pi/server.toml](deploy/pi/server.toml)
    y los tokens en un archivo privado. La [guía del servidor](docs/guide.md#7-configuración-del-servidor)

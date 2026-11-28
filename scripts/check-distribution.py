@@ -18,7 +18,7 @@ class DistributionTests(unittest.TestCase):
         for directory in ("scripts", "deploy"):
             shutil.copytree(ROOT / directory, self.repo / directory,
                             ignore=shutil.ignore_patterns("hosts.local.conf", "hosts.conf", "__pycache__"))
-        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.txt"):
             shutil.copy2(ROOT / name, self.repo / name)
         self.bin = self.repo / "fake-bin"
         self.bin.mkdir()

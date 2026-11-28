@@ -4,7 +4,7 @@
 
 - Rust estable actual con `clippy` y `rustfmt`.
 - Node.js 24 LTS y npm; instala con `npm --prefix web ci`.
-- Python 3 para el inventario del actualizador y los checks de scripts.
+- Python 3.11 o posterior para el inventario del actualizador y los checks de scripts.
 - ShellCheck para analizar scripts; Docker para paquetes Linux/Windows/OpenWrt.
 - .NET SDK 10 si compilas o pruebas el helper Windows fuera de Docker.
 
@@ -29,6 +29,7 @@ Abre <http://127.0.0.1:8080> a 1024 × 600. Para el frontend con recarga:
 cargo fmt --all --check
 ./scripts/verify.sh
 python3 scripts/check-distribution.py
+python3 scripts/check-licenses.py
 shellcheck deploy/linux/install-agent.sh deploy/linux/agent-prestart \
   deploy/macos/install-agent.sh deploy/pi/install.sh deploy/pi/kiosk-session \
   deploy/common/hwdash-update deploy/openwrt/install-agent.sh \

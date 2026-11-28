@@ -14,13 +14,20 @@ licencias de sus dependencias ni las de herramientas, fuentes y drivers.
 | Impeccable | Herramienta de desarrollo de Paul Bakaus, Apache-2.0; licencia, avisos y procedencia en `.claude/skills/impeccable/`. |
 | NVML | Biblioteca suministrada por el controlador NVIDIA, cargada dinámicamente; hwdash no redistribuye el driver. |
 
-Las dependencias transitivas también tienen sus propias licencias. Los archivos
-`Cargo.lock`, `web/package-lock.json` y `sensors/hwdash-sensors.csproj` identifican
-las dependencias de cada ecosistema; la resolución transitiva de NuGet se obtiene
-tras el restore. Antes de publicar binarios, revisa el inventario resuelto e
-incluye los textos y avisos exigidos por cada dependencia. Este resumen no es
-un inventario exhaustivo ni certifica la revisión de redistribución.
+El [inventario revisado](third-party/inventory.json) identifica las versiones
+resueltas de Cargo, NuGet y el frontend; [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
+conserva los textos de licencia, avisos y enlaces al código fuente de terceros.
+Las dependencias MPL se usan sin modificar y el índice enlaza el commit de origen.
+Los crates generados de objc2 conservan también la aclaración de upstream sobre
+su derivación de SDK de Apple. Los controladores externos no se redistribuyen.
 
-Los paquetes generados incluyen `LICENSE` y este archivo. Los paquetes de
-OpenWrt sólo aceptan los archivos expresamente previstos por su verificador;
-si añades avisos al paquete, actualiza también esa lista y su manifiesto firmado.
+El helper fija el runtime .NET 10.0.15 y `sensors/packages.lock.json` fija NuGet.
+La CI comprueba que todas las versiones de los lockfiles están cubiertas por el
+inventario. Si actualizas dependencias, revisa sus licencias, conserva los textos
+y avisos correspondientes y actualiza el inventario antes de publicar paquetes.
+Los avisos se recopilaron de los paquetes resueltos, sus repositorios oficiales y
+la distribución de Rust; pueden cubrir más componentes que un binario concreto.
+
+Los paquetes generados incluyen `LICENSE`, este resumen y `THIRD_PARTY_LICENSES.txt`.
+OpenWrt sólo admite los archivos expresamente previstos por su verificador;
+si añades archivos al paquete, actualiza su lista y su manifiesto firmado.

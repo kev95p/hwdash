@@ -1,37 +1,37 @@
-# Preparación para publicación
+# Publicar una versión
 
-## Código y configuración
+El repositorio público comenzó con un historial nuevo y configuración de ejemplo.
+Los inventarios, credenciales y notas operativas deben permanecer fuera de Git.
 
-- [x] Licencia MIT del código propio y resumen de terceros.
-- [x] Inventario de ejemplo; configuración real en archivos locales ignorados.
-- [x] README de inicio, instalación, desarrollo y distribución.
-- [x] Parámetros de compilación, firma e inventario sin destinos personales.
-- [x] OpenWrt sin dirección de red personal predeterminada.
-- [x] CI nativa y workflow manual de paquetes sin despliegue.
+## Antes de publicar
 
-## Antes de cambiar la visibilidad
+- Ejecuta la CI nativa Linux, Windows y macOS, el escáner de secretos y el
+  workflow manual **Paquetes** sobre el commit que se va a etiquetar.
+- Comprueba `python3 scripts/check-licenses.py`: los lockfiles deben seguir
+  cubiertos por el inventario y los textos de licencia de terceros.
+- Revisa cambios de protocolo, documentación, capturas y configuración.
+  No añadas muestras reales con datos personales, tokens ni claves privadas.
+- Descarga los artefactos y verifica sus hashes y contenido. Incluye licencia,
+  avisos de terceros y checksums en cada publicación.
+- Etiqueta el commit revisado y publica los paquetes asociados a ese commit.
+  No mezcles artefactos de diferentes ejecuciones o arquitecturas.
 
-- [x] Escanear los 17 commits locales con Gitleaks y comprobar que incluyen
-      los heads de ramas y etiquetas remotas consultadas (2026-11-27).
-- [x] Identificar datos de instalación en el historial: sigue conservando
-      usuarios, direcciones y topología anteriores. Los ejemplos nuevos no los eliminan.
-- [x] Revisar los logs de las cuatro ejecuciones de Actions disponibles;
-      sin hallazgos de Gitleaks ni referencias conocidas a la instalación privada.
-      No había artefactos remotos guardados en la consulta.
-- [ ] Revisar metadatos, issues y PRs que deban conservarse al publicar.
-- [ ] Rotar/revocar cualquier credencial real detectada y resolver su historial.
-- [ ] Elegir entre sanear el historial existente o crear un repositorio público
-      nuevo desde una copia revisada. No subir el historial privado por accidente.
-- [ ] Revisar inventario transitivo y textos/avisos de licencia antes de ofrecer
-      binarios redistribuidos, especialmente el helper autocontenido de Windows.
-- [ ] Ejecutar y revisar la nueva CI y el workflow de paquetes en GitHub.
-- [ ] Habilitar el reporte privado de vulnerabilidades y protecciones de rama;
-      configurar la revisión de dependencias y secretos disponible en la cuenta.
+## Seguridad del repositorio
 
-Las copias privadas anteriores a la limpieza de documentación se conservaron
-localmente en `.local/`; no deben añadirse a Git. El inventario real se conservó
-en `deploy/hosts.local.conf`. La clave privada no se movió ni se leyó.
+Mantén habilitados los reportes privados de vulnerabilidades, la detección de
+secretos y la protección de `main`. Los cambios deben pasar los checks de CI;
+no permitas force push ni borrado de la rama principal. Las actualizaciones de
+Dependabot se agrupan por ecosistema y requieren revisar de nuevo las licencias
+cuando cambian las versiones resueltas.
 
-Un análisis local sólo cubre las referencias disponibles en este clon; no puede
-certificar el contenido de GitHub Actions ni referencias remotas no descargadas.
-La auditoría y sus resultados locales se registran en la sección 8 de la guía.
+## Firmas y confianza
+
+Los paquetes iniciales de GitHub son compilaciones sin firma para instalación
+manual: no incluyen firma Authenticode ni habilitan actualizaciones privilegiadas
+por `hwdash-update`. Los checksums comprueban integridad y no sustituyen una
+firma del publicador. Para tu instalación, usa [el flujo de firma](releases.md)
+y conserva las verificaciones del actualizador.
+
+No subas la clave privada de publicación a GitHub ni la incluyas en artefactos.
+Antes de cambiar la visibilidad de otro repositorio existente, revisa también
+su historial completo y los logs, artefactos, issues y PRs que se harían públicos.
